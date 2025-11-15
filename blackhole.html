@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Black Hole Types</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(140deg, #172036 0%, #1d2844 60%, #222f47 100%);
+      color: #f2f6ff;
+      transition: background 0.4s;
+    }
+    .button-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #101524;
+      padding: 16px 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      border-bottom: 1px solid #232b3a;
+    }
+    .button-bar button,
+    .button-bar .nav-btn {
+      background: #353b50;
+      color: #fff;
+      font-size: 16px;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .button-bar button:hover,
+    .button-bar .nav-btn:hover {
+      background: #444a65;
+    }
+    section {
+      margin: 0 auto;
+      max-width: 700px;
+      padding: 80px 24px 40px 24px;
+      background: rgba(27, 37, 60, 0.93);
+      border-radius: 14px;
+      box-shadow: 0 12px 24px 0 #0a12231a;
+      margin-bottom: 36px;
+    }
+    #main { padding-top: 120px; }
+    ul, ol {
+      color: #e1ecfb;
+    }
+    h1, h2, h3 {
+      color: #99dff8;
+      margin-top: 0.7em;
+      margin-bottom: 0.5em;
+      letter-spacing: 0.01em;
+    }
+    h1 { font-size: 2.2em; }
+    h2 { font-size: 1.5em; }
+    h3 { font-size: 1.15em; }
+    strong { color: #ffe784; }
+    @media (max-width: 900px) {
+      section { max-width: 98vw; }
+    }
+    @media (max-width: 700px) {
+      section { 
+        padding: 80px 5vw 40px 5vw; 
+        font-size: 16px;
+      }
+      h1 { font-size: 1.4em; }
+      h2 { font-size: 1.1em; }
+      h3 { font-size: 1em; }
+    }
+    @media (max-width: 480px) {
+      .button-bar button,
+      .button-bar .nav-btn {
+        font-size: 14px;
+        padding: 8px 8vw;
+      }
+      section {
+        padding: 70px 2vw 28px 2vw;
+        box-shadow: none;
+        margin-bottom: 18px;
+      }
+    }
+    .image-block {
+      text-align: center;
+    }
+    .image-block img {
+      width: 100%;
+      max-width: 450px;
+      height: auto;
+      border-radius: 12px;
+      margin: 18px auto 6px auto;
+      display: block;
+      box-shadow: 0 6px 24px 0 #0a122370;
+      background: #212a44;
+    }
+    .image-block figcaption {
+      color: #c7d7ff;
+      font-size: 0.98em;
+      margin-bottom: 10px;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+  <div class="button-bar">
+    <button onclick="scrollToSection('stellar')">Stellar Black Hole</button>
+    <button onclick="scrollToSection('supermassive')">Supermassive Black Hole</button>
+    <button onclick="scrollToSection('intermediate')">Intermediate</button>
+    <a href="main page.html" class="nav-btn">Back to Main</a>
+  </div>
+  <section id="main">
+    <h1>Overview: Black Hole</h1>
+    <p><strong>Black holes</strong> are among the universe’s most mysterious objects, created mainly by the collapse of very massive stars at the end of their life cycle. When a massive star can no longer resist its own gravity, its core collapses and the outer layers explode as a supernova. If the core mass is above the critical limit, it forms a black hole—a point of infinite density called a singularity surrounded by an event horizon.</p>
+    <h2>How Black Holes Form</h2>
+     <div style="margin:20px 0;text-align:center;">
+    <img src="info.png" alt="Life Cycle of Stars Diagram by NASA" style="max-width:95%;border:1px solid #888;padding:8px;background:#f9f9f9;"/>
+    <br/>
+    <small>Image credit: NASA Imagine the Universe</small>
+  </div>
+    <ul>
+      <li><strong>Stellar Collapse & Supernova:</strong> Massive stars fuse hydrogen to helium, supporting themselves with outwards pressure. Iron in the core marks the end—fusion consumes energy instead of releasing it, and gravity suddenly wins. The result: core collapse, supernova, and possibly a black hole remnant.</li>
+      <li><strong>Event Horizon:</strong> The singularity is surrounded by the event horizon—a boundary beyond which nothing, even light, escapes.</li>
+      <li><strong>Growth & Accretion:</strong> Black holes can grow by accreting mass from nearby stars/gas clouds, or by merging with other black holes. Matter falling in forms a disk and emits high-energy radiation such as X-rays.</li>
+      <li><strong>Types:</strong> Stellar-mass (from single massive stars), Supermassive (galactic centers), Intermediate (hundreds–thousands of solar masses), and hypothetical Primordial (possibly formed after the Big Bang).</li>
+      <li><strong>Key Features:</strong> Black holes are defined by mass, spin, and charge. They cause effects like gravitational lensing and Doppler beaming, observable in images and spectra.</li>
+    </ul>
+    <p>This process reveals how black holes are born, grow, and shape extremely energetic environments in the universe.</p>
+  </section>
+  <section id="stellar">
+    <h2>Stellar Black Holes</h2>
+    <p><strong>What are they?</strong><br>
+    Stellar black holes form when a massive star dies and its core collapses under gravity. This usually happens at the end of a giant star’s life cycle, when its nuclear fuel is exhausted and it can no longer support itself against gravitational collapse.</p>
+    <h3>Size and Mass</h3>
+    <ul>
+      <li>Stellar black holes typically have masses from about <strong>5</strong> to several tens of solar masses.</li>
+      <li>Their event horizon (Schwarzschild radius) is only a few kilometers across, even for the largest ones.</li>
+    </ul>
+    <h3>Formation</h3>
+    <ul>
+      <li>If the dying star’s core exceeds the Tolman–Oppenheimer–Volkoff (TOV) limit (about 2-3 solar masses), it collapses into a black hole instead of a neutron star.</li>
+      <li>Some stellar black holes form via a supernova explosion, while others may form directly (collapse without much visible explosion).</li>
+    </ul>
+    <h3>Notable Example: Cygnus X-1</h3>
+    <ul>
+      <li>Cygnus X-1 is about <strong>6,000 light-years</strong> away, and the first strong black hole candidate discovered.</li>
+      <li>The black hole in Cygnus X-1 is estimated at about <strong>14.8</strong> times the mass of the Sun.</li>
+      <li>It captures gas from a companion star, forming a bright X-ray-emitting accretion disk.</li>
+    </ul>
+    <h3>How We Observe Them</h3>
+    <ul>
+      <li><strong>X-ray emission:</strong> Matter in the accretion disk heats up and emits X-rays.</li>
+      <li><strong>Gravitational pull:</strong> The influence on a visible companion star can reveal the black hole’s existence.</li>
+      <li><strong>Gravitational waves:</strong> Produced by the merger of black holes, detected by observatories like LIGO/Virgo.</li>
+    </ul>
+    <h3>Quick Summary</h3>
+    <ul>
+      <li>Stellar black holes are the remnants of massive stars and detected by their powerful effects on nearby matter, especially X-ray emission.</li>
+      <li><strong>Cygnus X-1</strong> is a classic example, known for its X-ray signature and effect on a visible companion.</li>
+    </ul>
+  </section>
+  <section id="supermassive">
+  <h2>Supermassive Black Holes</h2>
+  <img src="supper macive.png" alt="Dissecting Supermassive Black Holes diagram" style="max-width:100%; border-radius:12px; margin:16px 0;" />
+  <h3>Definition & Mass</h3>
+  <ul>
+    <li>Supermassive black holes have masses greater than <strong>100,000</strong> times the mass of the Sun, and reach up to billions of solar masses.</li>
+    <li>The SMBH at the center of our Milky Way, <strong>Sagittarius&nbsp;A*</strong>, is about <strong>4 million</strong> solar masses.</li>
+    <li>Some of the largest, like in galaxy Messier 87, exceed <strong>30&nbsp;billion</strong> solar masses.</li>
+  </ul>
+  <h3>Location & Role in Galaxies</h3>
+  <ul>
+    <li>Nearly every large galaxy has a supermassive black hole at its core.</li>
+    <li>As matter falls in, it forms a bright, swirling <strong>accretion disk</strong> emitting huge energy — often visible as X-rays.</li>
+    <li>This energy can create an <strong>active galactic nucleus (AGN)</strong> or a <strong>quasar</strong>, making the core extremely bright.</li>
+  </ul>
+  <h3>How SMBHs Form</h3>
+  <ul>
+    <li><strong>Direct collapse:</strong> Massive gas clouds may collapse straight into a black hole, especially early in the universe.</li>
+    <li><strong>Merging:</strong> Smaller black holes and dense star clusters can merge over millions of years.</li>
+    <li><strong>Growth by accretion:</strong> SMBHs add mass by pulling in gas, dust, and sometimes even stars.</li>
+  </ul>
+  <h3>How Astronomers Study SMBHs</h3>
+  <ul>
+    <li><strong>Direct imaging:</strong> Sagittarius&nbsp;A* and Messier&nbsp;87's black holes have been imaged by the Event Horizon Telescope.</li>
+    <li><strong>Star and gas movements:</strong> Astronomers observe stars and gas swirling fast near the galactic center, revealing a massive invisible object.</li>
+    <li><strong>Accretion disks:</strong> These can reach millions of kelvins, emitting light from infrared to X-rays.</li>
+  </ul>
+  <h3>Key Features</h3>
+  <ul>
+    <li><strong>Schwarzschild radius:</strong> The event horizon's size scales with mass; M87’s black hole shadow is larger than our Solar System.</li>
+    <li><strong>Relativistic jets:</strong> Some SMBHs launch jets of particles thousands of light-years long.</li>
+    <li><strong>Extreme gravity:</strong> Tidal forces can rip apart stars that get too close.</li>
+  </ul>
+  <h3>Quick Recap</h3>
+  <p>SMBHs are the largest black holes, always in the cores of galaxies. They shape their host galaxies and power the universe's brightest objects—quasars and AGNs.</p>
+</section>
+   
+  <section id="intermediate Black Hole">
+  <h2>Intermediate Black Hole</h2>
+  <h3>What Are IMBHs?</h3>
+  <p>
+    Intermediate-mass black holes are cosmic "middleweights" with masses between stellar-mass and supermassive black holes—typically <strong>100 to 100,000 solar masses</strong>. They are much larger than black holes formed by single stars but much smaller than those found at galaxy centers.
+  </p>
+  <h3>Key Characteristics</h3>
+  <ul>
+    <li><strong>Mass:</strong> 100 to 100,000 solar masses.</li>
+    <li><strong>Location:</strong> Usually found in dense star clusters or dwarf galaxies, not at galaxy cores.</li>
+    <li><strong>Detection:</strong> Hard to spot directly; candidates identified by:
+      <br>&ensp;&bull; Unusually bright, non-nuclear X-ray sources (e.g., M82 X-1)
+      <br>&ensp;&bull; Gravitational effects within star clusters
+      <br>&ensp;&bull; Gravitational wave events from mergers
+    </li>
+  </ul>
+  <h3>How Might IMBHs Form?</h3>
+  <ul>
+    <li><strong>Merging:</strong> Smaller black holes repeatedly merge in dense clusters.</li>
+    <li><strong>Runaway collisions:</strong> Massive stars in young clusters collide and collapse into IMBHs.</li>
+    <li><strong>Primordial formation:</strong> Formed from early universe density fluctuations after the Big Bang.</li>
+    <li><strong>Direct collapse:</strong> Rare, extremely massive stars (over ~260 solar masses) may collapse directly.</li>
+  </ul>
+  <h3>Evidence and Examples</h3>
+  <ul>
+    <li><strong>M82 X-1:</strong> Bright X-ray source with a red giant companion, candidate IMBH in M82 galaxy.</li>
+    <li><strong>Gas cloud CO-0.40-0.22:</strong> Velocity dispersion points to a possible 100,000-solar-mass IMBH.</li>
+    <li><strong>Mayall II (M31 G1):</strong> Globular cluster with central stellar motions indicating an IMBH. See image below.</li>
+    <li><strong>GW190521:</strong> Gravitational wave event produced a 142-solar-mass black hole in IMBH range.</li>
+  </ul>
+  <h3>Why Are IMBHs Important?</h3>
+  <p>
+    IMBHs could reveal how supermassive black holes form and help us understand star cluster and galaxy evolution, as well as early universe processes.
+  </p>
+  <h3>Practice Check-In</h3>
+  <p>
+    Can you explain why intermediate-mass black holes can't form from the collapse of a single ordinary star? Try summarizing in your own words!
+  </p>
+  <div class="image-block">
+    <img src="happle.jpg" alt="Dissecting Supermassive Black Holes Illustration" />
+    <figcaption>Diagram illustrating black hole accretion, jets, winds, and feedback loop processes.</figcaption>
+  </div>
+</section>
+   
+  <script>
+    function scrollToSection(id) {
+      const section = document.getElementById(id);
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  </script>
+</body>
+</html>

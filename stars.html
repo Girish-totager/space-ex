@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Navigation Page</title>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background: linear-gradient(120deg, #76e5fc 0%, #e0c3fc 100%);
+      min-height: 100vh;
+    }
+    .navbar {
+      background: linear-gradient(to right, #4f9da6, #963484);
+      overflow: hidden;
+      margin: 30px auto 30px auto;
+      width: 60%;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .navbar a {
+      float: left;
+      display: block;
+      color: #f2f2f2;
+      text-align: center;
+      padding: 14px 32px;
+      text-decoration: none;
+      font-size: 18px;
+      transition: background 0.3s;
+    }
+    .navbar a:hover {
+      background-color: #fad0c4;
+      color: #151515;
+    }
+    .navbar:after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+    section {
+      margin: 80px auto;
+      padding: 40px 20px;
+      width: 60%;
+      background: rgba(255,255,255,0.92);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      min-height: 200px;
+      text-align: left;
+    }
+    section h2 {
+      text-align: center;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 6px;
+      background: linear-gradient(to right, #4f9da6, #963484);
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+    .back-btn:hover {
+      background: #faaca8;
+      color: #151515;
+    }
+    @media (max-width: 900px) {
+  .navbar {
+    width: 96vw;
+    min-width: unset;
+    margin-left: 2vw;
+    margin-right: 2vw;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .navbar a {
+    float: none;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 0;
+    font-size: 1em;
+  }
+  section {
+    width: 98vw;
+    margin: 18vw auto 8vw auto;
+    padding: 6vw 2vw;
+    min-width: unset;
+  }
+  .back-btn {
+    width: 100%;
+    padding: 14px 0;
+    font-size: 1em;
+  }
+  table {
+    font-size: 90% !important;
+    word-break: break-word;
+    overflow-x: auto;
+    display: block;
+  }
+  img, .star-gallery img {
+    max-width: 94vw !important;
+    height: auto !important;
+  }
+  .star-gallery {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .star-gallery > div {
+    width: 90vw !important;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 500px) {
+  .navbar {
+    width: 100vw;
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 0;
+  }
+  section {
+    width: 100vw;
+    padding: 10vw 1vw;
+    border-radius: 0;
+    min-width: unset;
+  }
+  .back-btn {
+    padding: 16px 0;
+    font-size: 1em;
+  }
+  h2, h3 {
+    font-size: 1.05em;
+    margin-top: 0.7em;
+    margin-bottom: 0.7em;
+  }
+  .star-gallery img {
+    max-width: 98vw !important;
+  }
+}
+
+/* Horizontal scroll for large tables on small screens */
+table, .star-gallery {
+  overflow-x: auto;
+  display: block;
+}
+
+  </style>
+</head>
+<body>
+  <div id="top"></div>
+  <div class="navbar">
+    <a href="#home">Home</a>
+    <a href="#types">Types</a>
+    <a href="#facts">Facts</a>
+    <a href="main page.html">Back to main</a>
+  </div>
+
+  <section id="home">
+  <h2> How the stars are born</h2>
+  <img src="nebula.jpg" alt="A nebula, star formation region" 
+     style="display:block; margin: 0 auto 25px auto; max-width: 350px; border-radius: 16px; box-shadow: 0 4px 24px rgba(100,30,140,0.2);">
+  <p>
+    Stars are born inside nebulae—vast, cold clouds of gas and dust—through a process called star formation. This process is complex, involving several stages from the collapse of a nebula fragment to the ignition of nuclear fusion in a newborn star.<br><br>
+    <strong>Dense Molecular Clouds:</strong> Nebulae where stars form are called molecular clouds or stellar nurseries, primarily rich in hydrogen and helium. These clouds may become unstable due to factors like shockwaves from nearby supernovae, collisions with other clouds, or the gravitational effects of denser regions within the cloud. Disturbances cause parts of the cloud to compress and clump together under gravity.<br><br>
+    <strong>Collapse and Fragmentation:</strong> As these regions (called clumps or filaments) become denser, their gravity increases further. Eventually, a clump collapses inward due to its own gravity. During this collapse, the clump can fragment into multiple smaller pieces, each potentially becoming a new star. The central region of each fragment grows hotter and denser, forming a protostar—a hot, dense “seed” of the future star.<br><br>
+    <strong>Formation of the Protostar:</strong> As material falls inward, the core heats up, and a rotating disk of gas and dust often forms around the protostar (the circumstellar disk). Collapsing gas and dust radiate away energy, but as density increases, the center becomes opaque, trapping more heat and halting further collapse. The “first hydrostatic core” forms at this stage, where infalling gas creates shockwaves, increasing the core’s temperature even more.<br><br>
+    <strong>Initiation of Fusion:</strong> As the protostar accumulates more material, its temperature and pressure rise. When it becomes hot and dense enough (typically at millions of degrees), nuclear fusion of hydrogen begins in its core. The outward pressure from fusion begins to balance the inward pull of gravity, marking the birth of a true star. Material from the surrounding disk may still accrete onto the star, and powerful bipolar jets might erupt, clearing surrounding material and helping the protostar shed excess angular momentum.<br><br>
+    <strong>Influence of Feedback and Cluster Formation:</strong> The first generations of massive young stars energize their surroundings with intense radiation and strong stellar winds, carving shapes in the nebula (like the famous Pillars of Creation in the Eagle Nebula) and compressing nearby gas to trigger further star birth. Over several million years, these effects both spark and eventually halt star formation as the gas is blown away or consumed.<br><br>
+    <strong>Visual Examples:</strong> The Pillars of Creation are dense columns within the Eagle Nebula where ongoing star formation can be observed. Regions like the Orion Nebula and others show how turbulence and feedback create chains of star birth, producing clusters of stars in dramatic cosmic “nurseries.”<br><br>
+    <strong>Timeline and Evolution:</strong> The process from cloud collapse to a stable, hydrogen-burning star takes a few hundred thousand to several million years. Most stars in a cluster tend to form in short bursts, with massive stars forming first and influencing the fate of their surroundings. Star birth is a recycling process—the gas and dust in nebulae often come from earlier generations of stars, meaning every star is part of a cosmic chain of creation and destruction.
+  </p>
+  <a href="#top" class="back-btn">Back</a>
+</section>
+
+  <section id="types">
+  <h2>Types</h2>
+  <p>
+    Stars are classified into several main types based on their temperature, color, and luminosity, as described by the spectral classification system. The most widely used organizes stars from hottest to coolest as O, B, A, F, G, K, and M—often remembered with the mnemonic “Oh Be A Fine Girl/Guy, Kiss Me”.<br><br>
+  </p>
+  <h3>The Seven Spectral Types</h3>
+  <table style="width:100%; border-collapse:collapse; background:#fff; font-size:16px;">
+    <tr style="background:#ece7f6;">
+      <th>Type</th>
+      <th>Color</th>
+      <th>Temperature (K)</th>
+      <th>Description</th>
+      <th>Examples</th>
+    </tr>
+    <tr><td>O</td><td>Blue</td><td>&gt;30,000</td><td>Hottest, brightest, massive, rare</td><td>Zeta Puppis</td></tr>
+    <tr><td>B</td><td>Blue-white</td><td>10,000–30,000</td><td>Very luminous, young, rare</td><td>Rigel</td></tr>
+    <tr><td>A</td><td>White</td><td>7,500–10,000</td><td>Strong hydrogen lines, visible stars</td><td>Sirius</td></tr>
+    <tr><td>F</td><td>Yellow-white</td><td>6,000–7,500</td><td>Medium-hot, visible in night sky</td><td>Procyon</td></tr>
+    <tr><td>G</td><td>Yellow</td><td>5,200–6,000</td><td>Sun-like, familiar</td><td>Sun</td></tr>
+    <tr><td>K</td><td>Orange</td><td>3,700–5,200</td><td>Cooler, orange, giant stars</td><td>Arcturus</td></tr>
+    <tr><td>M</td><td>Red</td><td>&lt;3,700</td><td>Coolest, most common, dim</td><td>Betelgeuse</td></tr>
+  </table>
+  <br>
+  <p>O and B stars are hottest and rare; M stars are cool red dwarfs that are far the most common in the galaxy. G-type stars include the Sun and represent about 7.5% of local stars, while red M-class dwarfs make up over 75% of all stars but are faint and mostly invisible to the naked eye.</p>
+  
+  <h3>Luminosity Classes</h3>
+  <ul>
+    <li>0 or Ia+: Hypergiants</li>
+    <li>I: Supergiants (e.g., Betelgeuse)</li>
+    <li>II: Bright giants</li>
+    <li>III: Giants (e.g., Arcturus)</li>
+    <li>IV: Subgiants</li>
+    <li>V: Main-sequence stars or dwarfs (e.g., Sun)</li>
+    <li>VI: Subdwarfs</li>
+    <li>VII (D): White dwarfs</li>
+  </ul>
+
+  <h3>Star Type Gallery</h3>
+<div style="display:flex; flex-wrap:wrap; gap:18px; justify-content:center;">
+  <div style="flex:0 1 180px;">
+    <img src="blue.png" alt="O type star" style="width:100%; border-radius:12px;"><br>
+    <span style="display:block; text-align:center;">O Type (Blue)</span>
+  </div>
+  <div style="flex:0 1 180px;">
+    <img src="super.png" alt="B type star" style="width:100%; border-radius:12px;"><br>
+    <span style="display:block; text-align:center;">B Type (Blue-white)</span>
+  </div>
+  <div style="flex:0 1 180px;">
+    <img src="white.png" alt="A type star" style="width:100%; border-radius:12px;"><br>
+    <span style="display:block; text-align:center;">A Type (White)</span>
+  </div>
+  <div style="flex:0 1 180px;">
+    <img src="f type.png" alt="F type star" style="width:100%; border-radius:12px;"><br>
+    <span style="display:block; text-align:center;">F Type (Yellow-white)</span>
+  </div>
+  <div style="flex:0 1 180px;">
+    <img src="yellow star.png" alt="G type star" style="width:100%; border-radius:12px;"><br>
+    <span style="display:block; text-align:center;">G Type (Yellow, Sun)</span>
+  </div>
+  <div style="flex:0 1 180px;">
+    <img src="red gaint.png" alt="K type star" style="width:100%; border-radius:12px;"><br>
+    <span style="display:block; text-align:center;">K Type (Orange)</span>
+  </div>
+  <div style="flex:0 1 180px;">
+    <img src="m type.png" alt="M type star" style="width:100%; border-radius:12px;"><br>
+    <span style="display:block; text-align:center;">M Type (Red)</span>
+  </div>
+  <div style="flex:0 1 180px;">
+    <img src="brown.png" alt="White Dwarf" style="width:100%; border-radius:12px;"><br>
+    <span style="display:block; text-align:center;">White Dwarf</span>
+  </div>
+</div>
+
+  
+  <h3>Evolutionary Types</h3>
+  <ul>
+    <li>Main Sequence Stars (Dwarfs, Class V): Fusing hydrogen, form most stars including the Sun.</li>
+    <li>Red Giants &amp; Supergiants: Evolved, luminous, and expanded; future of stars like the Sun and massive stars.</li>
+    <li>White Dwarfs: Small, dense remnants of dead stars no longer fusing atoms.</li>
+    <li>Neutron Stars: Extremely dense, collapsed cores from supernova explosions of massive stars.</li>
+    <li>Red Dwarfs: Small, cool, long-lived stars, most common in the Milky Way.</li>
+    <li>Brown Dwarfs: “Failed” stars too small for fusion, cool and faint.</li>
+  </ul>
+  
+  <h3>Spectra and Color</h3>
+  <ul>
+    <li><strong>O and B:</strong> Blue, strong helium, weak hydrogen lines; very hot.</li>
+    <li><strong>A:</strong> White, strong hydrogen lines.</li>
+    <li><strong>F:</strong> Yellow-white, moderate hydrogen, stronger metal lines.</li>
+    <li><strong>G:</strong> Yellow, strong metal and calcium lines.</li>
+    <li><strong>K:</strong> Orange, complex molecular bands.</li>
+    <li><strong>M:</strong> Red, strongest molecular lines, cool surface.</li>
+  </ul>
+  
+  <h3>Summary Table</h3>
+  <table style="width:100%; border-collapse:collapse; background:#fff; font-size:16px;">
+    <tr style="background:#ece7f6;">
+      <th>Spectral Class</th>
+      <th>Color</th>
+      <th>Temperature (K)</th>
+      <th>Relative Abundance</th>
+    </tr>
+    <tr><td>O</td><td>Blue</td><td>&gt;30,000</td><td>Rarest</td></tr>
+    <tr><td>B</td><td>Blue</td><td>10,000–30,000</td><td>Very rare</td></tr>
+    <tr><td>A</td><td>White</td><td>7,500–10,000</td><td>Among visible</td></tr>
+    <tr><td>F</td><td>White</td><td>6,000–7,500</td><td>Few percent</td></tr>
+    <tr><td>G</td><td>Yellow</td><td>5,200–6,000</td><td>About 7.5%</td></tr>
+    <tr><td>K</td><td>Orange</td><td>3,700–5,200</td><td>~12%</td></tr>
+    <tr><td>M</td><td>Red</td><td>&lt;3,700</td><td>~76% (most common)</td></tr>
+  </table>
+  <br>
+  <p>This classification covers most stars, but specialized types like Wolf–Rayet stars, T Tauri stars, and protostars also exist, each with unique characteristics tied to specific evolutionary stages.</p>
+  <a href="#top" class="back-btn">Back</a>
+</section>
+
+
+  <section id="facts">
+  <h2>Facts</h2>
+  <ul style="font-size:18px; margin-bottom:30px;">
+    <li>There are more stars in the observable universe than grains of sand on all the beaches and deserts of Earth; estimates commonly run to about 10 billion trillion stars (a 1 followed by 22 zeros)[web:76][web:77][web:80].</li>
+    <li>UY Scuti is one of the largest known stars; if it replaced the Sun, its edge would reach beyond Jupiter’s orbit and could fit more than five billion Suns inside its volume[web:78].</li>
+    <li>Stars are born in massive clouds called stellar nurseries (nebulae). Approximately 275 million stars are born every day in the universe[web:76].</li>
+    <li>Red dwarfs are the most common stars, making up over 75% of all stars in the Milky Way, yet are so faint they are hard to see without a telescope[web:77].</li>
+    <li>The Sun releases around 1.3 trillion trillion trillion particles each second, losing about a billion kilograms per second as solar wind[web:77].</li>
+    <li>Most stars spend about 90% of their lives on the main sequence, where they fuse hydrogen into helium in their cores[web:77].</li>
+    <li>Stars display a range of colors: blue (hottest), white, yellow, orange, and red (coolest)[web:77].</li>
+    <li>Certain stars are vastly more luminous than others—Rigel, for example, is about 120,000 times brighter than the Sun[web:78].</li>
+    <li>The brightest star in Earth’s night sky (apart from the Sun) is Sirius, twice as massive as the Sun and more than 25 times as luminous[web:78].</li>
+    <li>A teaspoon of neutron star material would weigh over 6 billion tons—the mass of all humans on Earth—because it is so dense[web:78].</li>
+    <li>Betelgeuse is expected to explode as a supernova within the next million years—soon by cosmic standards[web:78].</li>
+    <li>Many stars are not solitary but form systems of two or more; Alpha Centauri, the nearest star system, contains three stars[web:78].</li>
+    <li>The biggest stars live the shortest lives; the largest might last just a few million years, while small red dwarfs can shine for tens of billions of years[web:80].</li>
+    <li>Only about 2,000 stars are visible from any location on a perfectly dark night, though billions exist in our galaxy[web:80].</li>
+    <li>Stars are crucial to the chemistry, structure, and future of the universe. Their life cycles create many elements that eventually form planets—and life itself[web:83].</li>
+  </ul>
+  <a href="#top" class="back-btn">Back</a>
+</section>
+
+</body>
+</html>

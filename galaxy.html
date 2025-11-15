@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Responsive meta tag -->
+  <title>Galaxy Page Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #1a1f36 0%, #232943 50%, #101218 100%);
+      color: #f5f7fa;
+      min-height: 100vh;
+    }
+    .button-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #222c;
+      padding: 16px 0;
+      text-align: center;
+      z-index: 100;
+      box-shadow: 0 2px 12px #0006;
+    }
+    .button-bar button {
+      margin: 0 20px;
+      padding: 10px 5vw;
+      min-width: 110px;
+      font-size: 4vw;
+      max-font-size: 18px;
+      border: none;
+      border-radius: 6px;
+      background: #3d4e7a;
+      color: #f5f7fa;
+      cursor: pointer;
+      transition: background 0.3s, box-shadow 0.3s;
+      box-shadow: 0 1px 4px #0004;
+      white-space: nowrap;
+    }
+    @media (min-width: 480px) {
+      .button-bar button {
+        font-size: 18px;
+        padding: 10px 26px;
+      }
+    }
+    .button-bar button:hover {
+      background: #6987d5;
+      box-shadow: 0 3px 8px #0004;
+    }
+    .section {
+      margin-top: 90px;
+      padding: 7vw 4vw;
+      border-bottom: 1px solid #333b;
+      background: rgba(33, 36, 56, 0.77);
+      border-radius: 12px;
+      max-width: 880px;
+      box-shadow: 0 2px 18px #1117;
+      margin-left: auto;
+      margin-right: auto;
+      box-sizing: border-box;
+    }
+    .nav-button {
+  display: inline-block;
+  margin: 0 20px;
+  padding: 10px 5vw;
+  min-width: 110px;
+  font-size: 4vw;
+  max-font-size: 18px;
+  border: none;
+  border-radius: 6px;
+  background: #3d4e7a;
+  color: #f5f7fa;
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.3s;
+  box-shadow: 0 1px 4px #0004;
+  white-space: nowrap;
+  text-decoration: none;
+  text-align: center;
+}
+.nav-button:hover {
+  background: #6987d5;
+  box-shadow: 0 3px 8px #0004;
+}
+@media (min-width: 480px) {
+  .nav-button {
+    font-size: 18px;
+    padding: 10px 26px;
+  }
+}
+
+    img {
+      border-radius: 8px;
+      box-shadow: 0 2px 18px #0007;
+      width: 100%;
+      height: auto;
+      max-width: 370px;
+      display: block;
+      margin: 20px auto;
+    }
+    h1, h2, h3 {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #aad7ff;
+      text-shadow: 0 2px 6px #0006;
+    }
+    ul, p {
+      color: #e0e4ed;
+      font-size: 1.07em;
+      line-height: 1.7;
+    }
+    @media (max-width: 600px) {
+      .section {
+        padding: 7vw 2vw;
+        margin-top: 18vw;
+        max-width: 97vw;
+      }
+      h1, h2, h3 {
+        font-size: 5vw;
+      }
+      ul, p {
+        font-size: 3.7vw;
+      }
+      img {
+        max-width: 92vw;
+        margin: 10vw auto 6vw auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="button-bar">
+    <button onclick="scrollToSection('milkyway')">Milky Way</button>
+    <button onclick="scrollToSection('andromeda')">Andromeda</button>
+   <a href="main page.html" class="nav-button">Back to main</a>
+  </div>
+
+  <div id="main" class="section">
+    <h1>What is a Galaxy?</h1>
+    <img src="hubble.jpg" alt="Hubble Deep Field - Countless Galaxies" style="max-width:320px;">
+    <p>
+      A galaxy is a vast, gravitationally bound system that contains stars, planets, gas, dust, dark matter, and stellar remnants. Galaxies come in a range of sizes, from small dwarf galaxies with just a few million stars to enormous systems with hundreds of billions or even trillions of stars. The gravity within a galaxy keeps these components together; this force also shapes the galaxy’s structure over time.
+    </p>
+    <h3>Structure and Components</h3>
+    <ul>
+      <li>Stars and Star Systems: Galaxies can have millions to trillions of stars, many organized into solar systems. These stars range from young, blue giants to ancient, red dwarfs.</li>
+      <li>Interstellar Medium: Between the stars, galaxies are filled with clouds of gas (mostly hydrogen and helium) and dust, which are the raw material for star formation.</li>
+      <li>Dark Matter: While invisible, dark matter makes up most of a galaxy’s mass and helps hold the visible components together.</li>
+      <li>Stellar Remnants: These include leftover materials from dead stars, such as white dwarfs, neutron stars, and black holes—often including a supermassive black hole at the galaxy’s center.</li>
+    </ul>
+    <h3>Types of Galaxies</h3>
+    <ul>
+      <li>Spiral Galaxies: Disk-shaped with spiral arms; these are rich in young stars, gas, and dust, and often have a bright core or bulge. The Milky Way is a classic barred spiral galaxy.</li>
+      <li>Elliptical Galaxies: Range from spherical to elongated ovals, containing mostly older stars and less gas and dust. They tend to be found in densely packed galaxy clusters.</li>
+      <li>Irregular Galaxies: Lack a distinct shape, often chaotic due to gravitational interactions and collisions. These can feature active star formation in unpredictable regions.</li>
+    </ul>
+    <h3>Formation and Evolution</h3>
+    <p>
+      Galaxies formed in the early universe as clouds of gas collapsed under gravity, leading to star and structure formation. Over billions of years, galaxies have grown and changed by merging with others, absorbing matter, forming new stars, and shaping their structures through gravitational interactions. Many galaxies exist in clusters or groups, interacting through gravity and sometimes merging to form new types.
+    </p>
+    <h3>Importance in the Universe</h3>
+    <p>
+      Galaxies are the fundamental building blocks of the universe, containing most of the visible matter. Nearly every observable star in the night sky belongs to the Milky Way, but powerful telescopes reveal millions of other galaxies scattered across deep space. A galaxy, in summary, is a colossal system shaped by gravity and cosmic evolution—home to stars, planets, dark matter, and cosmic dust, organized into diverse forms and spanning millions of light-years across.
+    </p>
+  </div>
+
+  <div id="milkyway" class="section">
+    <h2>Milky Way</h2>
+    <img src="milky way.jpg" alt="Milky Way Structure Diagram">
+    <p>
+      The Milky Way is a barred spiral galaxy, containing hundreds of billions of stars, planets, and vast amounts of gas, dust, and dark matter. It is the galaxy that hosts our Solar System, and its structure and composition are key topics in modern astronomy.
+    </p>
+    <h3>Structure and Main Components</h3>
+    <ul>
+      <li><b>Nucleus:</b> At the very center lies a supermassive black hole called Sagittarius A*, with a mass over four million times that of the Sun. This region is surrounded by a dense cluster of stars and high-temperature gas.</li>
+      <li><b>Central Bulge:</b> Surrounding the nucleus, this nearly spherical bulge contains older stars and globular clusters, typically rich in heavy elements compared to other regions.</li>
+      <li><b>Disk:</b> The most conspicuous part, the disk, extends up to about 100,000 light-years in diameter and is approximately 1,000 light-years thick. It contains most stars, gas, and dust, as well as the youngest stellar populations organized into spiral arms.</li>
+      <li><b>Spiral Arms:</b> These are regions in the disk marked by high concentrations of gas and young, bright stars. The Solar System is located along the Orion Arm, about 27,000 light-years from the galactic center.</li>
+      <li><b>Halo:</b> Surrounding the disk and bulge, the halo is a vast, roughly spherical region populated by old stars, globular clusters, and a significant amount of dark matter. This halo extends well beyond the visible portion of the galaxy, sometimes up to 300,000 light-years.</li>
+      <li><b>Interstellar Medium:</b> Between stars lies a complex medium of gas and dust, primarily composed of hydrogen and helium. Dense regions called molecular clouds act as stellar nurseries for new star formation, and hot regions near young stars create bright HII regions.</li>
+    </ul>
+    <h3>Size and Composition</h3>
+    <ul>
+      <li>The Milky Way's visible diameter is about 100,000 light-years, though the halo may extend several times farther.</li>
+      <li>Its disk is roughly 1,000 light-years thick, with the central bulge spanning about 10,000 light-years across.</li>
+      <li>There are an estimated 100–400 billion stars, plus millions of stellar remnants like white dwarfs, neutron stars, and black holes.</li>
+      <li>Dark matter makes up a substantial portion of the galaxy’s mass, affecting its rotation and holding its stars together. The visible components represent only a fraction of the total mass.</li>
+    </ul>
+    <h3>Dynamics and Evolution</h3>
+    <ul>
+      <li>The Sun orbits the center of the Milky Way, taking around 230 million years to complete one full orbit.</li>
+      <li>The galaxy rotates, and its spiral arms move along with it, though the distribution of stars, gas, and dust in these arms changes over time.</li>
+      <li>New stars form from the interstellar medium, especially in the spiral arms.</li>
+      <li>The Milky Way interacts with nearby galaxies, such as the Magellanic Clouds and Andromeda, and has absorbed smaller dwarf galaxies as part of its growth.</li>
+    </ul>
+    <h3>Location and Context</h3>
+    <ul>
+      <li>The Milky Way is part of the Local Group of galaxies, which includes Andromeda and about 50 other smaller galaxies.</li>
+      <li>It resides within the Laniakea supercluster, one of the universe's largest cosmic structures.</li>
+    </ul>
+    <h3>Visuals and Observational Features</h3>
+    <ul>
+      <li>From Earth, the Milky Way appears as a luminous band across the night sky, showing a view of the galactic disk edge-on.</li>
+      <li>Astronomical images and maps reveal the disk, bulge, halo, and energetic emissions from the central regions.</li>
+    </ul>
+  </div>
+
+  <div id="andromeda" class="section">
+    <h2>Andromeda</h2>
+    <img src="andro.jpg" alt="Andromeda Galaxy">
+    <p>
+      The Andromeda Galaxy (M31) is the closest major galaxy to the Milky Way and the largest in the Local Group. It showcases a classic spiral structure and presents key features that make it a prime subject for astronomical study.
+    </p>
+    <h3>Location and Appearance</h3>
+    <ul>
+      <li>Andromeda is about 2.5 million light-years from Earth in the constellation Andromeda.</li>
+      <li>It appears as a large, bright central bulge with sprawling spiral arms rich in blue, young stars, and dark dust lanes.</li>
+      <li>The galaxy’s apparent magnitude is 3.1, making it visible to the naked eye even in moderately light-polluted skies.</li>
+    </ul>
+    <h3>Size and Structure</h3>
+    <ul>
+      <li>Andromeda spans about 200,000 light-years in diameter—twice the size of the Milky Way.</li>
+      <li>It contains about 1 trillion stars, significantly more than the Milky Way.</li>
+      <li>The spiral disk is inclined roughly 77° as observed from Earth, and its arms are shaped and warped by interactions with companion galaxies.</li>
+      <li>The galaxy’s central bulge houses a double nucleus and a supermassive black hole (M31*).</li>
+    </ul>
+    <h3>Mass and Dark Matter</h3>
+    <ul>
+      <li>Total mass is estimated between 800 billion and 1.1 trillion solar masses, with much of this as dark matter.</li>
+      <li>Stellar mass makes up about 10–15% of the total, distributed among the bulge, disk, and an extensive stellar halo.</li>
+    </ul>
+    <h3>Satellites and Companions</h3>
+    <ul>
+      <li>Andromeda has at least 14 dwarf galaxy companions, including M32 and M110.</li>
+      <li>Evidence of past mergers is seen in its extended halo and companion galaxies, showing a dynamic evolutionary history.</li>
+    </ul>
+    <h3>Evolution and Dynamics</h3>
+    <ul>
+      <li>Andromeda is on a collision course with the Milky Way; a merger is expected in about 4.5 billion years.</li>
+      <li>Star formation is active in the spiral arms; the central region contains a mix of old stars and young clusters.</li>
+      <li>Tidal interactions and past mergers have formed features like the Giant Stellar Stream and ring-like star structures.</li>
+    </ul>
+    <h3>Observational History</h3>
+    <ul>
+      <li>Edwin Hubble confirmed Andromeda as a separate galaxy in 1924 by measuring Cepheid variable stars.</li>
+      <li>Ancient astronomers, such as Abd al-Rahman al-Sufi, noted Andromeda as a “little cloud” as early as the 10th century CE.</li>
+      <li>Andromeda remains a vital target for research in galactic evolution, structure, black holes, and future cosmic events.</li>
+    </ul>
+  </div>
+
+  <script>
+    function scrollToSection(sectionId) {
+      document.getElementById(sectionId).scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>

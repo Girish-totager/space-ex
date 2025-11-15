@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Space Explorer Main Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(ellipse at top left, #23264e 60%, #151b2f 100%);
+      color: #cce7ff; min-height: 100vh; text-align: center; }
+    .header { padding: 30px 0 15px 0; font-size: 2.3em; background: #011526c0;
+      letter-spacing: 2px; width: 100%; }
+    .main-buttons { display: flex; justify-content: center; gap: 30px; margin: 38px 0 0 0; flex-wrap: wrap;}
+    .main-btn { background: linear-gradient(125deg, #233bc8 50%, #1f243b 100%);
+      color: #ffeeee; border: none; padding: 18px 38px; border-radius: 32px;
+      font-size: 1.18em; margin: 0 4px; cursor: pointer; box-shadow: 0 4px 18px #14255d56;
+      transition: transform 0.25s, background 0.5s;}
+    .main-btn:hover { background: linear-gradient(135deg, #78cffd 40%, #121e42 100%);
+      transform: scale(1.1); color: #013; }
+    #planets { margin: 50px auto 20px auto; max-width: 700px;
+      background: rgba(19,29,51,0.85); border-radius: 32px;
+      box-shadow: 0 4px 34px #0d1648b2; padding: 18px 0 34px 0; display: none;
+      transition: background 0.7s;}
+    #planet-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;
+      margin: 18px 0 20px 0; }
+    .planet-btn, .dropped-btn { background: linear-gradient(100deg, #438bfc 70%, #23264e 120%);
+      color: #fafcff; border: 0; padding: 11px 25px; border-radius: 19px;
+      font-size: 1.05em; margin: 7px 0; cursor: pointer; box-shadow: 0 2px 12px #14255d38;
+      transition: background 0.4s, color 0.3s;}
+    .planet-btn:hover, .dropped-btn:hover { background: linear-gradient(120deg,#a9eeff 40%, #274876 100%);
+      color: #14255d; }
+    .back-btn { margin-top: 24px; margin-bottom: 12px; background: #122461d7; color: #c4e8f9;
+      border: none; padding: 7px 18px; border-radius: 14px; cursor: pointer;
+      font-size: 0.98em; float: right; }
+    .planet-section { margin: 12px auto 16px auto; background: rgba(37,58,106,0.78);
+      border-radius: 22px; padding: 19px 12px; box-shadow: 0 2px 14px #13295d42;
+      max-width: 570px; display: none; text-align: left;}
+    .planet-image { width: 100%; max-width: 410px; display: block; margin: 0 auto 16px auto;
+      border-radius: 18px; box-shadow: 0 4px 28px #011526ee; background: #040c18;}
+    .facts-table { width: 100%; margin: 10px 0 0 0; border-collapse: collapse; color: #e1f0ff;}
+    .facts-table th, .facts-table td { text-align: left; padding: 7px 10px;
+      border-bottom: 1px solid #223b5f52; font-size: 1em;}
+    .facts-table th { background: #283661be; color: #7adaff; font-weight: normal; width: 40%;}
+    .dropped-section { margin: 7px auto 0 auto; background: rgba(52,82,121,0.72); border-radius: 18px;
+      padding: 12px; box-shadow: 0 2px 14px #13295d42; max-width: 540px; display: none;}
+    @media (max-width: 900px) {
+  .header {
+    font-size: 1.35em;
+    padding: 18px 0 10px 0;
+  }
+  .main-buttons {
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 18px;
+  }
+  .main-btn {
+    width: 95vw;
+    max-width: 370px;
+    margin: 4px auto;
+    font-size: 1em;
+    padding: 15px 0;
+  }
+  #planets, .planet-section, .dropped-section {
+    max-width: 98vw;
+    padding-left: 6vw;
+    padding-right: 6vw;
+    box-sizing: border-box;
+  }
+  .planet-section, .dropped-section {
+    padding-left: 4vw;
+    padding-right: 4vw;
+  }
+  .back-btn {
+    float: none;
+    width: 100%;
+    margin-top: 18px;
+    margin-bottom: 12px;
+    font-size: 1.1em;
+  }
+  .facts-table th, .facts-table td {
+    padding: 6px 2px;
+    font-size: 0.93em;
+    word-break: break-word;
+  }
+  .planet-image {
+    max-width: 96vw;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+@media (max-width: 500px) {
+  .header {
+    font-size: 1em;
+    padding: 10px 0 7px 0;
+  }
+  h2, h3 {
+    font-size: 1em;
+  }
+  #planets, .planet-section, .dropped-section {
+    padding-left: 2vw;
+    padding-right: 2vw;
+  }
+  .planet-image {
+    max-width: 99vw;
+    width: 100%;
+  }
+  .facts-table th, .facts-table td {
+    font-size: 0.88em;
+    padding: 4px 1px;
+  }
+  .back-btn {
+    font-size: 0.97em;
+    padding: 8px 0;
+  }
+}
+
+/* Ensure tables can scroll horizontally if too wide */
+.facts-table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+}
+
+    }
+  </style>
+</head>
+<body>
+  <div class="header"> Space Explorer</div>
+  <div class="main-buttons">
+    <button class="main-btn" id="btn-planets">Planets</button>
+    <a href="stars.html" class="main-btn" id="btn-stars">Stars</a>
+    <a href="galaxy.html" class="main-btn" id="btn-galaxy">Galaxy</a>
+    <a href="blackhole.html" class="main-btn" id="btn-blackhole">Black Hole</a>
+  </div>
+  <section id="planets">
+    <h2 style="margin-top:11px;margin-bottom:6px;">Explore the Planets</h2>
+    <div id="planet-buttons">
+      <button class="planet-btn" data-target="planet-Mercury">Mercury</button>
+      <button class="planet-btn" data-target="planet-Venus">Venus</button>
+      <button class="planet-btn" data-target="planet-Earth">Earth</button>
+      <button class="planet-btn" data-target="planet-Mars">Mars</button>
+      <button class="planet-btn" data-target="planet-Jupiter">Jupiter</button>
+      <button class="planet-btn" data-target="planet-Saturn">Saturn</button>
+      <button class="planet-btn" data-target="planet-Uranus">Uranus</button>
+      <button class="planet-btn" data-target="planet-Neptune">Neptune</button>
+      <button class="dropped-btn" id="dropped-btn">Dropped Planets</button>
+    </div>
+    <div id="planet-Mercury" class="planet-section">
+      <img src="mecury.png" alt="Mercury photo" class="planet-image">
+      <h3>Mercury: Quick Facts</h3>
+      <table class="facts-table">
+        <tr><th>Diameter</th><td>4,880 km (3,030 mi)</td></tr>
+        <tr><th>Radius</th><td>~2,440 km</td></tr>
+        <tr><th>Mass</th><td>3.30 × 10<sup>23</sup> kg</td></tr>
+        <tr><th>Surface Area</th><td>74,797,000 km²</td></tr>
+        <tr><th>Density</th><td>5.43 g/cm³ (second only to Earth)</td></tr>
+        <tr><th>Surface Gravity</th><td>3.7 m/s²</td></tr>
+        <tr><th>Orbit Distance</th><td>Average 58 million km from Sun</td></tr>
+        <tr><th>Orbital Period</th><td>88 Earth days</td></tr>
+        <tr><th>Rotation Period (Sidereal Day)</th><td>59 Earth days</td></tr>
+        <tr><th>Solar Day</th><td>176 Earth days (sunrise to sunrise)</td></tr>
+        <tr><th>Orbital Speed</th><td>180,000 km/h (112,000 mph)</td></tr>
+        <tr><th>Axial Tilt</th><td>~2° (almost no seasons)</td></tr>
+        <tr><th>Largest Crater</th><td>Caloris Basin, 1,550 km diameter</td></tr>
+        <tr><th>Surface Temp. (avg.)</th><td>440 K (332 °F, 167 °C)</td></tr>
+        <tr><th>Temp. Range</th><td>-180°C (-290°F) to 430°C (800°F)</td></tr>
+        <tr><th>Surface Features</th><td>Heavily cratered, large basins, scarps, ancient volcanic activity, water ice at poles</td></tr>
+        <tr><th>Internal Structure</th><td>Iron-rich core (61% volume, ~85% radius), mantle ~420 km thick, crust 10–35 km thick</td></tr>
+        <tr><th>Magnetic Field</th><td>Present but weak, ~0.003 gauss</td></tr>
+        <tr><th>Atmosphere (Exosphere)</th><td>Extremely thin, mainly helium, sodium, traces of oxygen</td></tr>
+        <tr><th>Moons/Rings</th><td>None</td></tr>
+        <tr><th>Volcanism</th><td>No current eruptions; history of volcanic flooding billions of years ago</td></tr>
+        <tr><th>Formation & Activity</th><td>Formed 4.5 billion years ago; geologically inactive today</td></tr>
+        <tr><th>Planet Type</th><td>Terrestrial (rocky)</td></tr>
+      </table>
+      <button class="back-btn" onclick="window.scrollTo({top:document.getElementById('planet-buttons').offsetTop-80,behavior:'smooth'});">Back</button>
+    </div>
+    <div id="planet-Venus" class="planet-section">
+      <h3>Venus: Quick Facts & Mythology</h3>
+       <img src="Venus-Facts.png" alt="Venus Facts infographic" class="planet-image">
+      <table class="facts-table">
+        <tr><th>Diameter</th><td>12,104 km</td></tr>
+        <tr><th>Mass</th><td>4.87 × 10<sup>24</sup> kg</td></tr>
+        <tr><th>Surface Gravity</th><td>8.87 m/s²</td></tr>
+        <tr><th>Density</th><td>5.24 g/cm³</td></tr>
+        <tr><th>Rotation (Day)</th><td>243 Earth days (retrograde)</td></tr>
+        <tr><th>Orbital Period</th><td>225 Earth days</td></tr>
+        <tr><th>Mean Distance from Sun</th><td>108 million km (0.72 AU)</td></tr>
+        <tr><th>Atmosphere</th><td>96.5% CO₂, 3.5% N₂, traces of H₂O, CO, SO₂</td></tr>
+        <tr><th>Surface Pressure</th><td>93 bars</td></tr>
+        <tr><th>Surface Temperature</th><td>465°C (870°F)</td></tr>
+        <tr><th>Surface Features</th><td>Over 1,600 volcanoes; highland regions Ishtar Terra, Aphrodite Terra</td></tr>
+        <tr><th>Craters & Resurfacing</th><td>Few craters, resurfacing event 300–600 mya</td></tr>
+        <tr><th>Greenhouse Effect</th><td>Runaway, hottest planet</td></tr>
+        <tr><th>Clouds</th><td>Sulfuric acid clouds</td></tr>
+        <tr><th>Moons/Rings</th><td>None</td></tr>
+        <tr><th>Plate Tectonics</th><td>No evidence</td></tr>
+        <tr><th>Magnetic Field</th><td>Very weak, induced</td></tr>
+        <tr><th>Crust Thickness</th><td>40–65 km</td></tr>
+        <tr><th>Planet Type</th><td>Terrestrial (rocky)</td></tr>
+      </table>
+      <div style="margin:18px 0 0 0;">
+        <strong>Venus in Mythology:</strong><br>
+        Venus named for the Roman goddess of love and beauty.<br>
+        Symbol of femininity, romance, and fertility.<br>
+        Famous myths: romance with Mars, mother of Aeneas, protector of Rome.<br>
+        No moons or rings. Dense clouds—visible as “morning” and “evening” star.
+      </div>
+       <img src="venus_0.jpg" alt="Venus planet photo" class="planet-image" style="margin-top:18px;">
+      <button class="back-btn" onclick="window.scrollTo({top:document.getElementById('planet-buttons').offsetTop-80,behavior:'smooth'});">Back</button>
+    </div>
+    <div id="planet-Earth" class="planet-section">
+  <h3>Earth: Quick Facts</h3>
+  <!-- Earth image at top -->
+  <img src="earth p.jpg" alt="Earth photo" class="planet-image">
+  <table class="facts-table">
+    <tr><th>Position in Solar System</th><td>Third planet from the Sun</td></tr>
+    <tr><th>Nickname</th><td>Blue Planet</td></tr>
+    <tr><th>Diameter</th><td>12,742 km</td></tr>
+    <tr><th>Shape</th><td>Oblate spheroid (bulges at equator)</td></tr>
+    <tr><th>Mass</th><td>5.97 × 10<sup>24</sup> kg</td></tr>
+    <tr><th>Density</th><td>5.51 g/cm³ (highest of all planets)</td></tr>
+    <tr><th>Surface Gravity</th><td>9.8 m/s²</td></tr>
+    <tr><th>Distance from Sun</th><td>149.6 million km (1 AU)</td></tr>
+    <tr><th>Orbital Period</th><td>365.25 days (Earth year)</td></tr>
+    <tr><th>Rotation Period</th><td>23h 56m (sidereal day), 24h (solar day)</td></tr>
+    <tr><th>Axial Tilt</th><td>23.4° (creates seasons)</td></tr>
+    <tr><th>Moons</th><td>1 (The Moon)</td></tr>
+    <tr><th>Internal Layers</th><td>Crust (6–50 km, silicate rock), Mantle (~2,900 km), Outer Core (~2,300 km, liquid iron/nickel), Inner Core (radius ~1,220 km, solid iron/nickel)</td></tr>
+    <tr><th>Magnetosphere</th><td>Generated by moving liquid outer core, protects from solar wind</td></tr>
+    <tr><th>Surface</th><td>71% water (oceans), 29% land (continents, glaciers, barren land)</td></tr>
+    <tr><th>Major Landforms</th><td>Mountains, valleys, plains, deserts, polar ice caps</td></tr>
+    <tr><th>Plate Tectonics</th><td>Active; causes quakes, volcanoes, mountain building</td></tr>
+    <tr><th>Atmosphere</th><td>78% nitrogen, 21% oxygen, trace gases (CO₂, argon, water vapor)</td></tr>
+    <tr><th>Climate</th><td>Regulated by greenhouse effect; average surface temp ~14°C</td></tr>
+    <tr><th>Temperature Range</th><td>-89°C (Antarctica) to +56°C (Death Valley)</td></tr>
+    <tr><th>Biosphere</th><td>Supports billions of species; only known life in solar system</td></tr>
+    <tr><th>Habitats</th><td>Oceans, coral reefs, forests, deserts, tundra, mountains</td></tr>
+    <tr><th>Highest Point</th><td>Mount Everest (8,848 m above sea level)</td></tr>
+    <tr><th>Deepest Ocean Point</th><td>Mariana Trench (~11,000 m depth)</td></tr>
+    <tr><th>Land Use</th><td>About half habitable land is agriculture; remainder is forests, shrublands, urban, freshwater</td></tr>
+    <tr><th>Unique Traits</th><td>Abundant water, stable climate, oxygen-rich atmosphere, dynamic geology, home to life</td></tr>
+  </table>
+  <div style="margin:18px 0 0 0;">
+    Earth is the third planet from the Sun, known as the only world in the solar system with liquid water on its surface and the only planet that supports life. Earth has a diameter of about 12,742 km and is often called the "Blue Planet" because around 71% of its surface is covered by oceans with continents, mountains, valleys, and deserts making up the rest. Earth’s atmosphere is a mixture of nitrogen and oxygen, shielding life from harmful radiation and helping regulate the temperature. The planet rotates once every 24 hours, giving us day and night, and takes 365.25 days to orbit the Sun, creating our years and seasons due to its 23.4-degree axial tilt.​
+
+Earth’s structure features a solid crust, a rocky mantle, and a core made of iron and nickel—both liquid and solid parts—which generates a protective magnetic field. Earth’s surface is shaped by moving tectonic plates, leading to earthquakes, volcanoes, and the formation of mountains. The only known world teeming with millions of species, Earth supports complex ecosystems from deep ocean trenches to high mountain peaks and dense forests to arid deserts.​
+
+Earth’s uniqueness lies in its abundant water, rich atmosphere, moderate climate, and dynamic geology, making it the perfect home for life as we know it.
+  </div>
+  <button class="back-btn" onclick="window.scrollTo({top:document.getElementById('planet-buttons').offsetTop-80,behavior:'smooth'});">Back</button>
+</div>
+
+         
+    <div id="planet-Mars" class="planet-section">
+  <h3>Mars: Quick Facts</h3>
+   <img src="Mars.jpeg" alt="Mars photo" class="planet-image">
+  <table class="facts-table">
+    <tr><th>Type</th><td>Terrestrial, rocky planet</td></tr>
+    <tr><th>Diameter</th><td>6,779 km</td></tr>
+    <tr><th>Mass</th><td>6.42 × 10<sup>23</sup> kg</td></tr>
+    <tr><th>Surface Gravity</th><td>3.7 m/s²</td></tr>
+    <tr><th>Density</th><td>3.93 g/cm³</td></tr>
+    <tr><th>Distance from Sun</th><td>227.9 million km (1.52 AU)</td></tr>
+    <tr><th>Orbital Period</th><td>687 Earth days (one Martian year)</td></tr>
+    <tr><th>Rotation Period (Sol)</th><td>24.6 hours</td></tr>
+    <tr><th>Axial Tilt</th><td>25° (distinct seasons)</td></tr>
+    <tr><th>Moons</th><td>2 — Phobos, Deimos</td></tr>
+    <tr><th>Color</th><td>Appears red due to iron oxide (rust) in the soil</td></tr>
+    <tr><th>Major Surface Features</th><td>Olympus Mons (tallest volcano), Valles Marineris (largest canyon), polar ice caps, ancient river valleys</td></tr>
+    <tr><th>Polar Caps</th><td>Water ice and frozen CO₂, expand and shrink with the seasons</td></tr>
+    <tr><th>Atmosphere</th><td>Very thin: 95% CO₂, 2–3% N₂, 1–2% Ar, traces of O₂ and H₂O</td></tr>
+    <tr><th>Surface Pressure</th><td>Less than 1% of Earth's</td></tr>
+    <tr><th>Temperature</th><td>Average −63°C; range −110°C (poles) to +35°C (equator daytime)</td></tr>
+    <tr><th>Weather</th><td>Frequent dust storms, wispy clouds, frosts, pinkish-tawny sky</td></tr>
+    <tr><th>Internal Structure</th><td>Iron, nickel, sulfur core (maybe partially molten); lacks global magnetic field, regions of local magnetism</td></tr>
+    <tr><th>Water</th><td>No liquid on the surface today, but has ice at poles & below ground. Ancient river valleys & lakebeds show evidence of past water.</td></tr>
+    <tr><th>Habitability</th><td>Currently inhospitable; ancient Mars may have been wetter and possibly habitable</td></tr>
+    <tr><th>Exploration</th><td>Extensively explored by orbiters, landers, rovers (e.g., Perseverance, Curiosity), searching for past life and future missions</td></tr>
+  </table>
+  <div style="margin:18px 0 0 0;">
+    Mars is known as the Red Planet because of iron oxide dust in its soil.<br>
+    Its thin, carbon dioxide atmosphere results in extreme temperature swings and allows for frequent planet-wide dust storms.<br>
+    Mars's surface is marked by giant volcanoes, vast canyons, dry riverbeds, and polar ice caps that expand and shrink with the seasons.<br>
+    Past water flows and ancient lakes make Mars a focus for studying the possibility of life beyond Earth and preparing for human exploration.
+    <img src="ms.jpeg" alt="Mars photo" class="planet-image">
+  </div>
+  
+  <div style="margin:17px 0 0 0;">
+    <strong>Mars Exploration Timeline & Achievements:</strong><br>
+    Over 50 missions have targeted Mars since the 1960s, including flybys, orbiters, landers, and rovers. About half have succeeded, due to Mars's technical challenges. <br>
+    - First attempts: USSR in 1960; first success: NASA's Mariner 4 flyby (1965).<br>
+    - US (NASA): Many milestones—first successful landers (Viking 1976), rovers (Spirit, Opportunity, Curiosity, Perseverance), and orbiters.<br>
+    - ESA: Ongoing Mars Express (2003–), ExoMars Trace Gas Orbiter (2016–).<br>
+    - India: Mars Orbiter Mission/Mangalyaan (2013–2022).<br>
+    - China: Tianwen-1 (2020, orbiter/lander/rover).<br>
+    - UAE: Hope orbiter (2020).<br>
+    <br>
+    Seven orbiters are currently active, alongside landers and multiple NASA/Chinese rovers.<br>
+    Less than half of Mars missions reach full/partial success; about 22 operate in 2025. NASA alone has landed nine successful craft.<br>
+    <br>
+    <strong>Mission Types:</strong><br>
+    - <u>Flybys:</u> Brief data close-passes.<br>
+    - <u>Orbiters:</u> Map, study climate, relay data.<br>
+    - <u>Landers/Rovers:</u> Surface experiments, exploration, and search for signs of past life.<br>
+    - <u>Sample Return:</u> Planned for the future—returning actual Martian soil.<br>
+    <br>
+    Mars exploration is internationally competitive and collaborative, revealing Mars’s history, geology, and astrobiology potential. New missions are planned every few years.<br>
+  </div>
+  
+
+  <button class="back-btn" onclick="window.scrollTo({top:document.getElementById('planet-buttons').offsetTop-80,behavior:'smooth'});">Back</button>
+</div>
+     
+    <div id="planet-Jupiter" class="planet-section">
+  <h3>Jupiter: Quick Facts</h3>
+   <img src="jupi.jpg" alt="jupiter photo" class="planet-image">
+  <table class="facts-table">
+    <tr><th>Type</th><td>Gas giant</td></tr>
+    <tr><th>Diameter</th><td>142,984 km (11x Earth)</td></tr>
+    <tr><th>Mass</th><td>1.9 × 10<sup>27</sup> kg (~318x Earth)</td></tr>
+    <tr><th>Volume</th><td>Over 1,300 Earths could fit inside Jupiter</td></tr>
+    <tr><th>Density</th><td>1.33 g/cm³</td></tr>
+    <tr><th>Gravity</th><td>~24.8 m/s² (2.5x Earth)</td></tr>
+    <tr><th>Rotation Period</th><td>9.9 hours (shortest day in solar system)</td></tr>
+    <tr><th>Orbital Period</th><td>11.86 Earth years</td></tr>
+    <tr><th>Distance from Sun</th><td>778.5 million km (5.2 AU)</td></tr>
+    <tr><th>Structure</th><td>No solid surface. Core likely a fuzzy mix of rock/metal/ices; outer layers of metallic & molecular hydrogen</td></tr>
+    <tr><th>Atmosphere</th><td>~90% hydrogen, ~10% helium (by atoms), traces of methane, ammonia, water vapor, other gases</td></tr>
+    <tr><th>Clouds & Storms</th><td>Many zones/belts, strong jet streams; Great Red Spot storm (centuries old)</td></tr>
+    <tr><th>Magnetic Field</th><td>Largest and strongest among planets, vast magnetosphere</td></tr>
+    <tr><th>Internal Heat</th><td>Emits more heat than it receives from the Sun</td></tr>
+    <tr><th>Moons</th><td>At least 92 as of 2025 — four Galilean: Io, Europa, Ganymede, Callisto</td></tr>
+    <tr><th>Rings</th><td>Yes—faint, thin, made mostly of dust</td></tr>
+    <tr><th>Temperature (Cloud tops)</th><td>Average ~–145°C</td></tr>
+    <tr><th>Auroras</th><td>Spectacular due to strong magnetosphere</td></tr>
+  </table>
+  <div style="margin:18px 0 0 0;">
+    Jupiter is the solar system’s giant, with a diameter over 11 times Earth’s and a mass about 318 times greater.<br>
+    It is made mostly of hydrogen and helium, lacking a solid surface, and is famous for its colorful bands, ferocious storms, and enormous Great Red Spot.<br>
+    Jupiter spins faster than any other planet, leading to a strong equatorial bulge and wild atmospheric jet streams.<br>
+    Its powerful magnetic field creates bright auroras and shields dozens of diverse moons, including icy Europa and volcanic Io.<br>
+    Thanks to its immense gravity, Jupiter shapes the solar system’s architecture and is an enduring focus of planetary science and exploration.
+  </div>
+  <button class="back-btn" onclick="window.scrollTo({top:document.getElementById('planet-buttons').offsetTop-80,behavior:'smooth'});">Back</button>
+</div>
+  
+    <div id="planet-Saturn" class="planet-section">
+  
+
+  <h3>Saturn: Quick Facts</h3>
+  <img src="saturn.jpg" alt="Saturn photo" class="planet-image">
+  <table class="facts-table">
+    <tr><th>Diameter (Equator)</th><td>116,464 km (about 9.5× Earth)</td></tr>
+    <tr><th>Mass</th><td>5.68 × 10<sup>26</sup> kg (95× Earth)</td></tr>
+    <tr><th>Density</th><td>0.69 g/cm³ (less than water)</td></tr>
+    <tr><th>Surface Gravity (Equator)</th><td>8.96 m/s² (less than Earth)</td></tr>
+    <tr><th>Shape</th><td>Oblate spheroid (flattened poles, bulging equator)</td></tr>
+    <tr><th>Rotation Period</th><td>10 hr 39 min</td></tr>
+    <tr><th>Orbital Period (Year Length)</th><td>29.45 Earth years</td></tr>
+    <tr><th>Distance from Sun</th><td>1.4 billion km (9.5 AU)</td></tr>
+    <tr><th>Internal Structure</th><td>Central dense core of rock/metals; layers of metallic hydrogen; outer molecular hydrogen and helium</td></tr>
+    <tr><th>Core Temperature</th><td>Up to 11,700°C</td></tr>
+    <tr><th>Energy Output</th><td>Emits 2.5× energy received from Sun (cooling, helium rain)</td></tr>
+    <tr><th>Atmosphere Composition</th><td>96.3% hydrogen, 3.25% helium, trace methane, ammonia</td></tr>
+    <tr><th>Cloud Features</th><td>Ammonia, water ice, ammonium hydrosulfide clouds; banded stripes and storms</td></tr>
+    <tr><th>Wind Speeds</th><td>Up to 1,800 km/h near equator</td></tr>
+    <tr><th>Unique Phenomena</th><td>Hexagonal jet stream at north pole (~30,000 km wide); hot polar vortex at south pole</td></tr>
+    <tr><th>Rings</th><td>Bright, extensive system from 6,630 to 120,700 km, ~20 meters thick, water ice with dust/rock</td></tr>
+    <tr><th>Moons</th><td>140+ confirmed; Titan is largest—with nitrogen atmosphere and methane lakes</td></tr>
+    <tr><th>Other notable Moons</th><td>Enceladus (geysers and subsurface ocean), Rhea, Dione, Tethys, Mimas, Iapetus</td></tr>
+  </table>
+  <div style="margin:18px 0 0 0;">
+    Saturn is the second largest planet in our solar system and famous for its magnificent rings.<br>
+    Despite its size, it has a low density and would float in water if a bathtub large enough existed.<br>
+    The planet's rapid rotation causes it to bulge at the equator and flatten at the poles.<br>
+    Saturn's atmosphere features banded cloud layers and fierce winds, including a unique hexagonal jet stream at its north pole.<br>
+    With over 140 moons, including Titan—the only moon with a thick atmosphere and surface lakes—Saturn remains a dynamic and captivating world.<br>
+  </div>
+  <button class="back-btn" onclick="window.scrollTo({top:document.getElementById('planet-buttons').offsetTop-80,behavior:'smooth'});">Back</button>
+</div>
+          
+     <div id="planet-Uranus" class="planet-section">
+  
+
+  <h3>Uranus: Quick Facts</h3>
+   <img src="p.jpg" alt="Uranus photo" class="planet-image">
+  <table class="facts-table">
+    <tr><th>Type</th><td>Ice giant</td></tr>
+    <tr><th>Diameter</th><td>50,724 km (about 4× Earth)</td></tr>
+    <tr><th>Mass</th><td>8.68 × 10<sup>25</sup> kg (14.5× Earth)</td></tr>
+    <tr><th>Density</th><td>1.27 g/cm³ (second lowest after Saturn)</td></tr>
+    <tr><th>Surface Gravity</th><td>8.87 m/s²</td></tr>
+    <tr><th>Rotation Period</th><td>17.24 hours (fast day)</td></tr>
+    <tr><th>Year Length</th><td>84 Earth years (sidereal period)</td></tr>
+    <tr><th>Distance from Sun</th><td>2.9 billion km (19.2 AU)</td></tr>
+    <tr><th>Axial Tilt</th><td>98° (“rolls” on its side, extreme seasons)</td></tr>
+    <tr><th>Internal Structure</th><td>Small rocky/metal core (&lt;20% radius), thick icy mantle (water, ammonia, methane), hydrogen/helium envelope</td></tr>
+    <tr><th>Heat Output</th><td>Very low—radiates little internal heat</td></tr>
+    <tr><th>Color</th><td>Pale blue-green (methane absorbs red light)</td></tr>
+    <tr><th>No Solid Surface</th><td>Transitions from gas to icy fluids, no distinct solid surface</td></tr>
+    <tr><th>Atmosphere</th><td>Hydrogen (82–83%), helium (15%), methane (~2%), faint hydrocarbon haze</td></tr>
+    <tr><th>Temperature (Cloud Tops)</th><td>–197°C to –226°C; coldest in the solar system</td></tr>
+    <tr><th>Atmospheric Features</th><td>Faint bands, huge storms, aurorae, retrograde/prograde winds (up to 900 km/h)</td></tr>
+    <tr><th>Rings</th><td>13 known faint, dark rings (dust, rocks)</td></tr>
+    <tr><th>Moons</th><td>27 confirmed (major: Miranda, Ariel, Umbriel, Titania, Oberon)</td></tr>
+  </table>
+  <div style="margin:18px 0 0 0;">
+    Uranus is the seventh planet from the Sun and is classified as an ice giant, with a pale blue-green color due to methane in its hydrogen-helium atmosphere.<br>
+    The planet rotates on its side, with a 98° axial tilt, producing extremely long and unusual seasons.<br>
+    Uranus radiates almost no internal heat, making it the coldest planet in the solar system—with cloud tops reaching below –220°C.<br>
+    Its 13 faint rings and 27 moons, including some with icy, geologically interesting surfaces, make Uranus a key world for studying planetary formation and the outer solar system’s evolution.<br>
+  </div>
+  <button class="back-btn" onclick="window.scrollTo({top:document.getElementById('planet-buttons').offsetTop-80,behavior:'smooth'});">Back</button>
+</div>
+      <!-- Other planets remain unchanged -->
+    <div id="planet-Neptune" class="planet-section">
+   
+
+  <h3>Neptune: Quick Facts</h3>
+  <img src="Neptune.png" alt="Neptune photo" class="planet-image">
+  <table class="facts-table">
+    <tr><th>Type</th><td>Ice giant</td></tr>
+    <tr><th>Diameter</th><td>49,528 km (about 4× Earth)</td></tr>
+    <tr><th>Mass</th><td>1.02 × 10<sup>26</sup> kg (17× Earth)</td></tr>
+    <tr><th>Density</th><td>1.64 g/cm³ (densest ice giant)</td></tr>
+    <tr><th>Gravity</th><td>11.27 m/s² (1.15× Earth's)</td></tr>
+    <tr><th>Orbital Distance</th><td>4.5 billion km (30 AU)</td></tr>
+    <tr><th>Year Length</th><td>164.8 Earth years</td></tr>
+    <tr><th>Rotation Period</th><td>16.11 hours</td></tr>
+    <tr><th>Axial Tilt</th><td>28.3° (Earth-like, long 40-year seasons)</td></tr>
+    <tr><th>Interior Structure</th><td>Mantle of water, ammonia, methane "ices" around a rocky core</td></tr>
+    <tr><th>Atmosphere</th><td>Hydrogen, helium, methane; methane causes blue tint</td></tr>
+    <tr><th>Temperature</th><td>Cloud tops: –218°C; core: ~5,400 K (5,100°C)</td></tr>
+    <tr><th>Wind Speed</th><td>Fastest sustained winds (2,000+ km/h)</td></tr>
+    <tr><th>Weather</th><td>Storms, dark spots, rapidly changing clouds</td></tr>
+    <tr><th>Rings</th><td>5 main faint rings, plus arcs; mostly dust/small rocks</td></tr>
+    <tr><th>Moons</th><td>14 known (largest: Triton—retrograde, geologically active)</td></tr>
+    <tr><th>Magnetic Field</th><td>Strong, tilted 47°, complex auroras</td></tr>
+    <tr><th>Great Dark Spot</th><td>Large, short-lived storms</td></tr>
+    <tr><th>Internal Heat</th><td>Radiates more than twice the solar energy it receives</td></tr>
+  </table>
+  <div style="margin:18px 0 0 0;">
+    Neptune, the solar system's outermost planet, is an ice giant with a striking blue color due to atmospheric methane.<br>
+    It is home to the fastest winds in the solar system, massive storm systems known as dark spots, and dynamic white clouds.<br>
+    Its atmosphere is turbulent and energetic—driven by internal heat—while its magnetic field is highly tilted, creating unusual auroras.<br>
+    Neptune's system of faint rings and 14 moons, especially captured Triton, adds to its scientific intrigue and importance for understanding the solar system's evolution.<br>
+  </div>
+  <button class="back-btn" onclick="window.scrollTo({top:document.getElementById('planet-buttons').offsetTop-80,behavior:'smooth'});">Back</button>
+</div>
+
+    <div id="dropped-info" class="dropped-section">
+      <h3>Pluto: Quick Facts</h3>
+      <img src="pluto.png" alt="Pluto photo" class="planet-image">
+      <table class="facts-table">
+        <tr><th>Type</th><td>Dwarf planet, Kuiper Belt object</td></tr>
+        <tr><th>Diameter</th><td>2,376 km (smaller than Earth’s Moon)</td></tr>
+        <tr><th>Mass</th><td>1.31 × 10<sup>22</sup> kg (0.2% of Earth’s mass)</td></tr>
+        <tr><th>Density</th><td>~2 g/cm³</td></tr>
+        <tr><th>Surface Gravity</th><td>0.06 g (6% of Earth’s)</td></tr>
+        <tr><th>Day Length</th><td>6.39 Earth days (retrograde rotation)</td></tr>
+        <tr><th>Year Length</th><td>248 Earth years</td></tr>
+        <tr><th>Distance from Sun</th><td>5.9 billion km (average; 39.5 AU)</td></tr>
+        <tr><th>Temperature</th><td>−226°C to −240°C (−375°F to −400°F)</td></tr>
+        <tr><th>Surface</th><td>Mountains (water ice), valleys, craters, nitrogen ice plains (“heart” glacier), evidence of geology</td></tr>
+        <tr><th>Surface Composition</th><td>Nitrogen, methane, water ice, carbon monoxide</td></tr>
+        <tr><th>Atmosphere</th><td>Thin, mainly nitrogen, with methane and carbon monoxide; can freeze and fall as snow</td></tr>
+        <tr><th>Orbit</th><td>Highly elliptical and tilted (about 17°); at times closer to Sun than Neptune; axial tilt: 120°</td></tr>
+        <tr><th>Kuiper Belt</th><td>One of the largest known objects in this icy region beyond Neptune</td></tr>
+        <tr><th>Moons</th><td>Five (Charon, Hydra, Nix, Kerberos, Styx); Charon is nearly half Pluto’s size and forms a binary system</td></tr>
+        <tr><th>Heart Glacier</th><td>Tombaugh Regio, vast plain of frozen nitrogen</td></tr>
+        <tr><th>Exploration</th><td>New Horizons flyby (2015): revealed geology, thin atmosphere, diverse surface features</td></tr>
+        <tr><th>Rings</th><td>None detected</td></tr>
+        <tr><th>Status</th><td>Dwarf planet (not “cleared orbit”), debated for years</td></tr>
+      </table>
+      <div style="margin:18px 0 0 0;">
+        Pluto, once considered the ninth planet, is now classified as a dwarf planet and a Kuiper Belt object.<br>
+        With a diameter smaller than Earth’s Moon, Pluto features mountains and valleys of water ice, vast glaciers of frozen nitrogen, and an atmosphere that can freeze onto the surface in deep cold.<br>
+        Its highly tilted, elliptical orbit brings it closer to the Sun than Neptune for part of each Pluto year, and its largest moon, Charon, forms a notable “double planet” system.<br>
+        Pluto’s surface shows evidence of active geological processes and stunning frozen landscapes, making it a fascinating world on the edge of the solar system.<br>
+      </div>
+      <h3 style="margin-top:32px;">Eris: Quick Facts</h3>
+  <img src="eris.png" alt="Eris photo" class="planet-image">
+  <table class="facts-table">
+    <tr><th>Type</th><td>Dwarf planet, scattered disk object</td></tr>
+    <tr><th>Diameter</th><td>2,326 km (slightly smaller than Pluto)</td></tr>
+    <tr><th>Mass</th><td>1.638 × 10<sup>22</sup> kg</td></tr>
+    <tr><th>Density</th><td>2.52 g/cm³</td></tr>
+    <tr><th>Gravity</th><td>0.08 g</td></tr>
+    <tr><th>Orbit</th><td>Highly eccentric, 44° tilt to the solar plane</td></tr>
+    <tr><th>Distance from Sun</th><td>38–97 AU</td></tr>
+    <tr><th>Orbital Period</th><td>557 years</td></tr>
+    <tr><th>Surface Temp</th><td>−243°C to −217°C</td></tr>
+    <tr><th>Albedo</th><td>0.96 (very reflective surface of methane and nitrogen ices)</td></tr>
+    <tr><th>Rotation</th><td>25.9 hours</td></tr>
+    <tr><th>Moon</th><td>1 (Dysnomia; 615 km; orbits in 15.8 days, tidally locked)</td></tr>
+    <tr><th>Atmosphere</th><td>Tenuous; methane and nitrogen may form a thin atmosphere near perihelion, freeze to the surface further out</td></tr>
+    <tr><th>Mythology</th><td>Named after Greek goddess of discord</td></tr>
+  </table>
+  <div style="margin:18px 0 0 0;">
+    Eris is a remote, icy world and one of the largest known dwarf planets, discovered in 2005.<br>
+    Its orbit is extremely tilted and stretched, ranging much farther out than Pluto, with a year lasting over five centuries.<br>
+    More massive than Pluto and composed mostly of rock and ice, Eris’s surface is bright and reflective due to fresh methane and nitrogen ices that continually resurface with its changing orbit.<br>
+    The presence of Dysnomia, its moon, and its dramatic influence on planetary classification debates make Eris a standout in the solar system.<br>
+  </div>
+  <h3 style="margin-top:32px;">Haumea: Quick Facts</h3>
+<img src="humea.jpg" alt="Haumea photo" class="planet-image">
+<table class="facts-table">
+  <tr><th>Type</th><td>Dwarf planet, Kuiper Belt</td></tr>
+  <tr><th>Shape</th><td>Ellipsoidal (rugby ball-shaped)</td></tr>
+  <tr><th>Size</th><td>2,322 × 1,704 × 1,138 km</td></tr>
+  <tr><th>Mean Radius</th><td>~780 km</td></tr>
+  <tr><th>Mass</th><td>~4 × 10<sup>21</sup> kg (~1/3 Pluto)</td></tr>
+  <tr><th>Density</th><td>1.9–2.6 g/cm³ (rocky & icy)</td></tr>
+  <tr><th>Rotation</th><td>~4 hours (very fast, causes shape)</td></tr>
+  <tr><th>Surface Temp</th><td>&lt;50 K (−223°C)</td></tr>
+  <tr><th>Surface</th><td>Crystalline water ice, high albedo (0.6–0.8), dark red spot</td></tr>
+  <tr><th>Orbit Period</th><td>283–285 years</td></tr>
+  <tr><th>Distance from Sun</th><td>Average 43 AU (34.9–51.5 AU)</td></tr>
+  <tr><th>Inclination</th><td>28° to the solar plane</td></tr>
+  <tr><th>Rings</th><td>Yes—radius ~2,287 km, width ~70 km, coplanar with moon Hiʻiaka</td></tr>
+  <tr><th>Moons</th><td>Hiʻiaka (~310 km, water ice), Namaka (~170 km)</td></tr>
+  <tr><th>Family</th><td>Haumea family—likely from giant collision</td></tr>
+  <tr><th>Atmosphere</th><td>No detectable atmosphere</td></tr>
+</table>
+<div style="margin:18px 0 0 0;">
+  Haumea is unique among dwarf planets: its rapid 4-hour rotation gives it a stretched, rugby-ball shape, and it is encircled by a ring and two moons.<br>
+  Its icy surface glistens in the distant sunlight, with a mysterious dark red spot and extremely cold temperatures below −223°C.<br>
+  Haumea is likely the result of a massive collision, with its family of Kuiper Belt objects, moons, and ring providing clues to the dynamic outer solar system.<br>
+</div>
+
+      <button class="back-btn" onclick="window.scrollTo({top:document.getElementById('planet-buttons').offsetTop-80,behavior:'smooth'});">Back</button>
+       </div>
+  </section>
+  <script>
+    document.getElementById('btn-planets').addEventListener('click', function() {
+      const planets = document.getElementById('planets');
+      planets.style.display = 'block';
+      setTimeout(function(){
+        planets.scrollIntoView({behavior:'smooth'});
+        planets.style.backgroundColor = 'rgba(45,95,190,0.9)';
+        setTimeout(()=>planets.style.backgroundColor='rgba(19,29,51,0.85)', 1100);
+      },50);
+    });
+    document.getElementById('btn-stars').onclick=function(){window.location='stars.html';}
+    document.getElementById('btn-galaxy').onclick=function(){window.location='galaxy.html';}
+    document.getElementById('btn-blackhole').onclick=function(){window.location='blackhole.html';}
+    document.querySelectorAll('.planet-btn').forEach(btn=>{
+      btn.onclick = function(){
+        document.querySelectorAll('.planet-section').forEach(sec=>sec.style.display = 'none');
+        const target = document.getElementById(btn.getAttribute('data-target'));
+        if(target){target.style.display='block'; setTimeout(()=>{target.scrollIntoView({behavior:'smooth'});},30);}
+      };
+    });
+    document.getElementById('dropped-btn').onclick=function(){
+      document.querySelectorAll('.planet-section').forEach(sec=>sec.style.display = 'none');
+      const dropped = document.getElementById('dropped-info');
+      dropped.style.display = dropped.style.display==='block'?'none':'block';
+      if(dropped.style.display==="block"){setTimeout(()=>{dropped.scrollIntoView({behavior:'smooth'});},30);}
+    }
+  </script>
+</body>
+</html>
